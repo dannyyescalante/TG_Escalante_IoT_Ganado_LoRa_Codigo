@@ -6,6 +6,13 @@ Trabajo de grado de Danny Escalante. Un collar con GPS envía la posición del a
 
 **https://tg-escalante-iot-ganado-lora-codigo.onrender.com/**
 
+Acceso para la demostración:
+
+| Usuario | Contraseña |
+|---|---|
+| `jurado` | `aNHH6eyyLAHE` |
+
+- Estas credenciales son solo de la demostración (copia de datos); el sistema de la finca usa otras.
 - La primera carga puede tardar alrededor de 1 minuto: el servidor gratuito se duerme cuando no tiene visitas.
 - La demostración usa una **copia** de la base de datos con lecturas reales de las pruebas en la finca (potrero piloto de 1,29 ha, octubre y noviembre de 2026). No recibe datos en vivo del collar.
 - Las dos vacas del mapa repiten lecturas reales del collar del 22/10/2026:

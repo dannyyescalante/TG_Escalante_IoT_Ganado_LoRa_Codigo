@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { pool } from "../config/database";
+import { requireAuth } from "../http/auth";
 import { sendInternalError } from "../http/errors";
 import { evaluateGeofenceTransition } from "../services/geofenceEvents";
 
@@ -159,7 +160,7 @@ locationsRouter.post("/", async (req: Request, res: Response) => {
 });
 
 // GET /locations/:animalId
-locationsRouter.get("/:animalId", async (req: Request, res: Response) => {
+locationsRouter.get("/:animalId", requireAuth, async (req: Request, res: Response) => {
     const animalId = parsePositiveInt(req.params.animalId);
     if (animalId === null) {
         return res.status(400).json({ status: "error", message: "El animalId debe ser un numero entero positivo." });

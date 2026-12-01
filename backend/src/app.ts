@@ -1,6 +1,9 @@
 import express, { Express, NextFunction, Request, Response } from "express";
+import cookieParser from "cookie-parser";
 import { pool } from "./config/database";
+import { requireAuth } from "./http/auth";
 import { sendInternalError } from "./http/errors";
+import { authRouter } from "./routes/auth.routes";
 import { animalsRouter } from "./routes/animals.routes";
 import { locationsRouter } from "./routes/locations.routes";
 import { eventsRouter } from "./routes/events.routes";
@@ -9,11 +12,15 @@ import { geofenceRouter } from "./routes/geofence.routes";
 export const app: Express = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
-app.use("/animals", animalsRouter);
+// Libres: /health, /auth/* y POST /locations (la estacion base no envia credenciales).
+// GET /locations/:animalId se protege dentro de locationsRouter.
+app.use("/auth", authRouter);
+app.use("/animals", requireAuth, animalsRouter);
 app.use("/locations", locationsRouter);
-app.use("/events", eventsRouter);
-app.use("/geofence", geofenceRouter);
+app.use("/events", requireAuth, eventsRouter);
+app.use("/geofence", requireAuth, geofenceRouter);
 
 app.get("/health", async (_req: Request, res: Response) => {
     try {
