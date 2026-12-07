@@ -103,23 +103,25 @@ export function HerdMap({ geofence, geofenceFailed, positions, positionsLoaded, 
         const { animal, location, lastEvent } = position
         if (!location) return null
         const outside = isConfirmedOutside(position)
+        // RF26: la etiqueta muestra el nombre del animal; si no tiene, el arete (tag).
+        const label = animal.name || animal.tag_number
 
         return (
           <Marker
             key={animal.id}
             position={[location.lat, location.lon]}
             icon={cowIcon(outside)}
-            title={animal.tag_number}
-            alt={animal.tag_number}
+            title={label}
+            alt={label}
           >
             <Tooltip permanent direction="bottom" className="cow-label">
-              {animal.tag_number}
+              {label}
             </Tooltip>
             <Popup>
               <div className="popup">
                 <p className="popup-title">
-                  <strong>{animal.tag_number}</strong>
-                  {animal.name && <span> · {animal.name}</span>}
+                  <strong>{label}</strong>
+                  {animal.name && <span> · arete {animal.tag_number}</span>}
                 </p>
                 <p className={outside ? 'popup-status popup-status--out' : 'popup-status popup-status--in'}>
                   {outside && lastEvent

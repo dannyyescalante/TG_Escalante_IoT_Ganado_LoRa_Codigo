@@ -16,8 +16,8 @@ Acceso para la demostración:
 - La primera carga puede tardar alrededor de 1 minuto: el servidor gratuito se duerme cuando no tiene visitas.
 - La demostración usa una **copia** de la base de datos con lecturas reales de las pruebas en la finca (potrero piloto de 1,29 ha, octubre y noviembre de 2026). No recibe datos en vivo del collar.
 - Las dos vacas del mapa repiten lecturas reales del collar del 22/10/2026:
-  - **Vaca 1** (verde, dentro): lecturas tomadas mientras el animal pastaba dentro del potrero.
-  - **Vaca 2** (roja, fuera): la salida real del potrero de las 17:10, detectada por el sistema.
+  - **Lucero** (verde, dentro): lecturas tomadas mientras el animal pastaba dentro del potrero.
+  - **Canela** (roja, fuera): la salida real del potrero de las 17:10, detectada por el sistema.
 - Las alertas de Telegram están desactivadas en la demostración.
 
 ## Versión de la tesis

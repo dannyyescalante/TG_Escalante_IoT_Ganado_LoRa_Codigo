@@ -100,6 +100,24 @@ body {
   font-size: 0.875rem;
 }
 
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2e7d32;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.login-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
 .login-title {
   margin: 0;
   font-size: 1.1rem;
@@ -130,6 +148,40 @@ body {
   outline: 2px solid #2e7d32;
   outline-offset: 1px;
   border-color: transparent;
+}
+
+.password-input {
+  position: relative;
+  display: flex;
+}
+
+.password-input input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #52606d;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+  background: #f0f4f8;
+  color: #1f2933;
 }
 
 .login-card .legend-message {
@@ -373,14 +425,25 @@ body {
     font-size: 0.78rem;
   }
 
-  /* La tarjeta pasa abajo, a todo el ancho, por encima de la atribucion del mapa. */
+  /* La tarjeta va debajo del mapa (no encima): asi no tapa marcadores ni la atribucion,
+     que en pantallas angostas ocupa dos lineas. */
+  .app-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .herd-map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
   .legend {
-    top: auto;
-    right: 8px;
-    bottom: 26px;
-    left: 8px;
+    position: static;
     width: auto;
     padding: 10px 12px;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18);
     font-size: 0.8rem;
   }
 

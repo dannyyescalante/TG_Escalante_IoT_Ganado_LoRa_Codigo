@@ -2,7 +2,7 @@ import { divIcon, type DivIcon } from 'leaflet'
 import { STATUS_COLORS } from '../config'
 
 // Silueta de cabeza de vaca dibujada en SVG (sin imagenes externas ni emojis, que cambian segun el dispositivo).
-const COW_SVG = `
+export const COW_SVG = `
 <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false">
   <path d="M9.5 6.2C9 4.4 9.6 2.7 11 1.8c.2 1.6-.1 3-.8 4.4zM22.5 6.2c.5-1.8-.1-3.5-1.5-4.4-.2 1.6.1 3 .8 4.4z" fill="#f3e3c3"/>
   <path d="M7.4 9.6C4.9 9.4 3 8 2.4 6.4c2.2-.3 4.3.3 6 1.4zM24.6 9.6c2.5-.2 4.4-1.6 5-3.2-2.2-.3-4.3.3-6 1.4z" fill="#ffffff"/>
